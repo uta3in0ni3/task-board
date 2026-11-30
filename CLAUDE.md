@@ -8,6 +8,7 @@
 - 依存パッケージのインストール: `npm install`
 - 開発サーバーの起動: `npm run dev`
 - ビルド: `npm run build`
+- 公開: `main` へのプッシュで、GitHub Actions([deploy.yml](.github/workflows/deploy.yml))がGitHub Pagesに公開する
 - テスト: 未定
 
 「未定」の項目は、決まった時点でこのファイルを更新する。
