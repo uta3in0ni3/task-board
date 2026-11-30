@@ -4,7 +4,6 @@
 
 - プロジェクト名: task-board
 - 内容: タスクの追加、完了・未完了の切り替え、削除ができるタスクボードアプリ。タスクはブラウザのlocalStorageに保存する
-- 技術スタック: React、Vite(JavaScript)
 - 依存パッケージのインストール: `npm install`
 - 開発サーバーの起動: `npm run dev`
 - ビルド: `npm run build`
@@ -12,6 +11,39 @@
 - テスト: 未定
 
 「未定」の項目は、決まった時点でこのファイルを更新する。
+
+## デプロイ先
+
+https://uta3in0ni3.github.io/task-board/
+
+## 技術スタック
+
+| 分類 | 使用技術 |
+|---|---|
+| 言語 | JavaScript(ES Modules、JSX)。TypeScriptは使わない |
+| UI | React 19(関数コンポーネントとHooks) |
+| ビルド・開発サーバー | Vite 8、`@vitejs/plugin-react` |
+| スタイル | 素のCSS(`src/index.css`) |
+| 状態管理 | Reactの `useState`。`App` がタスクの一覧を持ち、propsで渡す |
+| データ保存 | localStorage(キーは `tasks`)。読み書きは `src/storage.js` に集約する |
+| パッケージ管理 | npm |
+| CI/CD・公開 | GitHub Actions(Node.js 24)、GitHub Pages |
+
+## コンポーネントの命名規約
+
+| 対象 | 規約 | 例 |
+|---|---|---|
+| コンポーネント | PascalCase。タスク関連の部品は `Task` + 役割 | `App`、`TaskForm`、`TaskItem` |
+| コンポーネントのファイル | コンポーネントと同名の `.jsx`。1ファイル1コンポーネントで、`export default function` で公開する | `TaskItem.jsx` |
+| コンポーネント以外のファイル | camelCaseの `.js`。関数は名前付きexportで公開する | `storage.js` |
+| イベントを渡すprops | `on` + 動詞 | `onAdd`、`onToggle`、`onDelete` |
+| コンポーネント内のイベント処理 | `handle` + イベント名 | `handleSubmit` |
+| 状態を変更する関数 | 動詞 + 対象(camelCase) | `addTask`、`toggleTask`、`deleteTask` |
+| 状態 | `[値, set + 値]` | `[tasks, setTasks]` |
+| モジュールの定数 | UPPER_SNAKE_CASE | `STORAGE_KEY` |
+| CSSクラス | kebab-case | `task-form`、`task-list` |
+
+ローカルのimportでは拡張子を省略しない(例: `import TaskItem from './TaskItem.jsx'`)。
 
 ## Git運用ルール
 
