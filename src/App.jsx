@@ -1,10 +1,16 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import TaskForm from './TaskForm.jsx'
 import TaskItem from './TaskItem.jsx'
+import { loadTasks, saveTasks } from './storage.js'
 
 export default function App() {
-  const [tasks, setTasks] = useState([])
-  const nextId = useRef(1)
+  const [tasks, setTasks] = useState(loadTasks)
+  // 復元したタスクとIDが重複しないよう、最大のIDの次から採番する
+  const nextId = useRef(Math.max(0, ...tasks.map((task) => task.id)) + 1)
+
+  useEffect(() => {
+    saveTasks(tasks)
+  }, [tasks])
 
   const addTask = (text) => {
     const id = nextId.current++
